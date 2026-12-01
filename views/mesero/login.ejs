@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesero | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <a href="/acceso" class="volver">← Volver</a>
+
+        <div class="login-card">
+            <h1>SILLAR <span>& LEÑA</span></h1>
+            <p class="subtitulo">PANEL DE MESERO</p>
+
+            <h2>Bienvenido</h2>
+            <p class="descripcion">Ingresa tus credenciales para continuar.</p>
+
+            <form id="formLogin">
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Ingresa tu usuario"
+                    required
+                >
+
+                <label for="password">Contraseña</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
+
+                <button type="submit">Iniciar sesión</button>
+
+                <p id="mensaje"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/loginMesero.js"></script>
+</body>
+</html>

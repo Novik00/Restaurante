@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f3ed;
+    color: #29231f;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    background: #211b17;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c58b45;
+}
+
+.volver {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.contenedor {
+    max-width: 1050px;
+    margin: 75px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.subtitulo {
+    color: #a96d32;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    color: #756b62;
+    margin-bottom: 45px;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.rol {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #29231f;
+    border: 1px solid #e9e0d5;
+    transition: .3s;
+}
+
+.rol:hover {
+    transform: translateY(-5px);
+    border-color: #a96d32;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.icono {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.rol h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.rol p {
+    color: #756b62;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #756b62;
+}
+
+@media (max-width: 600px) {
+    .roles {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    header {
+        padding: 0 5%;
+    }
+}

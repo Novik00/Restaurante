@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/personal.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <h2>SILLAR & LEÑA</h2>
+        <p>Administración</p>
+
+        <nav>
+            <a href="/admin">Inicio</a>
+            <a href="/admin/platos">Carta permanente</a>
+            <a href="/admin/menu-del-dia">Menú del día</a>
+            <a href="/admin/mesas">Mesas</a>
+            <a href="/admin/personal" class="activo">Personal</a>
+        </nav>
+
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+        <h1>Gestión de personal</h1>
+        <p>Administra los trabajadores del restaurante.</p>
+
+        <section class="personal-grid">
+            <article class="personal-card">
+                <h2>Meseros</h2>
+                <p>Gestiona los meseros y sus mesas asignadas.</p>
+                <a href="/admin/meseros">Administrar meseros</a>
+            </article>
+
+            <article class="personal-card">
+                <h2>Cajeros</h2>
+                <p>Registra y consulta los cajeros.</p>
+                <a href="/admin/cajeros">Administrar cajeros</a>
+            </article>
+
+            <article class="personal-card">
+                <h2>Cocineros</h2>
+                <p>Registra y consulta los cocineros.</p>
+                <a href="/admin/cocineros">Administrar cocineros</a>
+            </article>
+        </section>
+    </main>
+
+</div>
+
+<script>
+function cerrarSesion() {
+    sessionStorage.removeItem('tokenAdmin');
+    window.location.href = '/acceso/admin';
+}
+
+if (!sessionStorage.getItem('tokenAdmin')) {
+    window.location.href = '/acceso/admin';
+}
+</script>
+
+</body>
+</html>

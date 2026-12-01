@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f3ed;
+    color: #29231f;
+}
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #211b17;
+}
+
+.logo {
+    color: #fff;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c58b45;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c58b45;
+}
+
+.btn-acceso {
+    background: #a96d32;
+    padding: 11px 20px;
+    border-radius: 5px;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        linear-gradient(90deg, rgba(25,19,15,.92), rgba(25,19,15,.35)),
+        url('/img/restaurante.jpg') center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+    color: white;
+}
+
+.subtitulo {
+    color: #c58b45;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.descripcion {
+    color: #e4ded7;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.btn-principal {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #a96d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.btn-principal:hover {
+    background: #c58b45;
+}
+
+.nosotros {
+    text-align: center;
+    padding: 90px 15%;
+}
+
+.nosotros h2 {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.nosotros > p:last-child {
+    color: #6d6259;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+footer {
+    background: #211b17;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+footer h3 {
+    color: #c58b45;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 60px 8%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .nosotros {
+        padding: 65px 8%;
+    }
+}

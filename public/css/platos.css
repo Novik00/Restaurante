@@ -1,0 +1,96 @@
+.formulario-plato,
+.lista-platos {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.formulario-plato h2,
+.lista-platos h2 {
+    margin-bottom: 20px;
+}
+
+#formPlato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#formPlato label {
+    font-weight: bold;
+    font-size: 14px;
+    align-self: end;
+}
+
+#formPlato input,
+#formPlato textarea,
+#formPlato select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+#formPlato textarea {
+    resize: vertical;
+    min-height: 45px;
+}
+
+#formPlato button {
+    grid-column: 1 / -1;
+    padding: 13px;
+    background: #a96d32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.plato-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.plato-item p {
+    color: #777;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.plato-item button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    background: #a96d32;
+}
+
+.estado-disponible {
+    color: #24834b !important;
+}
+
+.estado-agotado {
+    color: #c0392b !important;
+}
+
+@media (max-width: 650px) {
+    #formPlato {
+        grid-template-columns: 1fr;
+    }
+
+    #formPlato button {
+        grid-column: auto;
+    }
+
+    .plato-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

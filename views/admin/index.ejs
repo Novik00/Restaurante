@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SILLAR <span>& LEÑA</span></h2>
+        <p class="rol">ADMINISTRADOR</p>
+
+        <nav>
+            <a href="/admin" class="activo">Inicio</a>
+            <a href="#platos">Carta permanente</a>
+            <a href="#menu">Menú del día</a>
+            <a href="#mesas">Mesas</a>
+            <a href="#personal">Personal</a>
+            <a href="#cuentas">Cuentas</a>
+        </nav>
+
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+        <header>
+            <div>
+                <h1>Panel de administración</h1>
+                <p>Bienvenido a Sillar & Leña</p>
+            </div>
+        </header>
+
+        <section class="bienvenida">
+            <h2>Gestión del restaurante</h2>
+            <p>Administra los recursos y las operaciones de tu restaurante desde un solo lugar.</p>
+        </section>
+
+        <section class="estadisticas">
+            <div class="tarjeta">
+                <span>🍽️</span>
+                <h3>Carta permanente</h3>
+                <p>Gestiona los platos disponibles.</p>
+                <a href="/admin/platos">Administrar</a>
+            </div>
+
+            <div class="tarjeta">
+                <span>📋</span>
+                <h3>Menú del día</h3>
+                <p>Prepara los menús diarios.</p>
+                <a href="/admin/menu-del-dia">Administrar</a>
+            </div>
+
+            <div class="tarjeta">
+                <span>🪑</span>
+                <h3>Mesas</h3>
+                <p>Consulta las 18 mesas del restaurante.</p>
+                <a href="/admin/mesas">Consultar</a>
+            </div>
+
+            <div class="tarjeta">
+                <span>👥</span>
+                <h3>Personal</h3>
+                <p>Administra los trabajadores.</p>
+                <a href="/admin/personal">Administrar</a>
+            </div>
+        </section>
+
+        <section class="seccion" id="platos">
+            <h2>Carta permanente</h2>
+            <p>Administración de los platos de la carta.</p>
+        </section>
+
+        <section class="seccion" id="menu">
+            <h2>Menú del día</h2>
+            <p>Administración de los cuatro platos diarios.</p>
+        </section>
+
+        <section class="seccion" id="mesas">
+            <h2>Mesas del restaurante</h2>
+            <p>Consulta y administración de las mesas.</p>
+        </section>
+
+        <section class="seccion" id="personal">
+            <h2>Personal</h2>
+            <p>Administración de meseros, cajeros y cocineros.</p>
+        </section>
+
+        <section class="seccion" id="cuentas">
+            <h2>Cuentas</h2>
+            <p>Consulta de las cuentas del restaurante.</p>
+        </section>
+
+    </main>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

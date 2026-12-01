@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocineros | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/cocineros.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <h2>SILLAR & LEÑA</h2>
+        <p>Administración</p>
+
+        <nav>
+            <a href="/admin">Inicio</a>
+            <a href="/admin/platos">Carta permanente</a>
+            <a href="/admin/menu-del-dia">Menú del día</a>
+            <a href="/admin/mesas">Mesas</a>
+            <a href="/admin/personal" class="activo">Personal</a>
+        </nav>
+
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+
+        <h1>Gestión de cocineros</h1>
+        <p>Registra y consulta los cocineros del restaurante.</p>
+
+        <section class="formulario-cocinero">
+            <h2>Registrar cocinero</h2>
+
+            <form id="formCocinero">
+
+                <div class="campos">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+
+                    <input type="text" id="apellido" placeholder="Apellido" required>
+
+                    <input type="text" id="usuario" placeholder="Usuario" required>
+
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+
+                <button type="submit">Registrar cocinero</button>
+
+            </form>
+
+            <p id="mensaje"></p>
+        </section>
+
+        <section class="lista-cocineros">
+            <h2>Cocineros registrados</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Usuario</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaCocineros">
+                        <tr>
+                            <td colspan="4">Cargando cocineros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/js/cocineros.js"></script>
+</body>
+</html>

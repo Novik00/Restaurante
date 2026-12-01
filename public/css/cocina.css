@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f1ed;
+    color: #33251e;
+}
+
+.encabezado {
+    background: #39271f;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.encabezado h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.encabezado p {
+    margin-top: 5px;
+    color: #d8b69c;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cerrarSesion {
+    background: #a94732;
+    color: white;
+}
+
+.contenido {
+    padding: 35px;
+}
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.titulo p {
+    color: #777;
+    margin-top: 8px;
+}
+
+#actualizarPedidos {
+    background: #39271f;
+    color: white;
+}
+
+.resumen {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.tarjeta h3 {
+    font-size: 30px;
+    color: #a94732;
+    margin-bottom: 8px;
+}
+
+.pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pedido {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    border-left: 5px solid #c58a52;
+}
+
+.pedido h3 {
+    margin-bottom: 12px;
+}
+
+.pedido p {
+    margin: 8px 0;
+}
+
+.pedido ul {
+    padding-left: 20px;
+    margin: 12px 0;
+}
+
+.estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #f3e4ce;
+    color: #80521e;
+}
+
+.estado.preparacion {
+    background: #dceafa;
+    color: #245b91;
+}
+
+.boton-estado {
+    margin-top: 15px;
+    background: #47734d;
+    color: white;
+    width: 100%;
+}
+
+.boton-estado:hover {
+    background: #365d3b;
+}
+
+@media (max-width: 650px) {
+    .encabezado,
+    .titulo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .usuario {
+        flex-wrap: wrap;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .resumen {
+        flex-wrap: wrap;
+    }
+}

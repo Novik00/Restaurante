@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meseros | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/meseros.css">
+</head>
+<body>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <h2>SILLAR & LEÑA</h2>
+        <p>Administración</p>
+
+        <nav>
+            <a href="/admin">Inicio</a>
+            <a href="/admin/platos">Carta permanente</a>
+            <a href="/admin/menu-del-dia">Menú del día</a>
+            <a href="/admin/mesas">Mesas</a>
+            <a href="/admin/personal" class="activo">Personal</a>
+        </nav>
+
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+        <h1>Gestión de meseros</h1>
+        <p>Registra meseros y asigna tres mesas a cada uno.</p>
+
+        <section class="formulario-mesero">
+            <h2>Registrar mesero</h2>
+
+            <form id="formMesero">
+                <div class="campos">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+                    <input type="text" id="apellido" placeholder="Apellido" required>
+                    <input type="text" id="usuario" placeholder="Usuario" required>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                </div>
+
+                <h3>Seleccionar exactamente 3 mesas</h3>
+                <div id="mesasDisponibles" class="mesas-disponibles">
+                    Cargando mesas...
+                </div>
+
+                <p id="contadorMesas">Mesas seleccionadas: 0 de 3</p>
+
+                <button type="submit">Registrar mesero</button>
+            </form>
+
+            <p id="mensaje"></p>
+        </section>
+
+        <section class="lista-meseros">
+            <h2>Meseros registrados</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Usuario</th>
+                            <th>Mesas asignadas</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaMeseros">
+                        <tr>
+                            <td colspan="4">Cargando meseros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="/js/meseros.js"></script>
+</body>
+</html>

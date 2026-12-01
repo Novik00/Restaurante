@@ -1,0 +1,91 @@
+.formulario-mesero,
+.lista-meseros {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.formulario-mesero h2,
+.lista-meseros h2 {
+    color: #713f25;
+    margin-bottom: 20px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.campos input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.formulario-mesero h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.mesas-disponibles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.mesa-opcion {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.mesa-opcion input {
+    margin-right: 6px;
+}
+
+.mesa-opcion.bloqueada {
+    opacity: 0.45;
+    background: #eee;
+}
+
+#contadorMesas {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.formulario-mesero button {
+    padding: 12px 20px;
+    background: #713f25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #f5eee9;
+}
+
+@media (max-width: 600px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+}

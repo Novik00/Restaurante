@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesas | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/mesas.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SILLAR <span>& LEÑA</span></h2>
+        <p class="rol">ADMINISTRADOR</p>
+
+        <nav>
+            <a href="/admin">Inicio</a>
+            <a href="/admin/platos">Carta permanente</a>
+            <a href="/admin/menu-del-dia">Menú del día</a>
+            <a href="/admin/mesas" class="activo">Mesas</a>
+        </nav>
+
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+        <header>
+            <h1>Mesas del restaurante</h1>
+            <p>Consulta el estado de las 18 mesas distribuidas en los tres pisos.</p>
+        </header>
+
+        <section class="resumen-mesas">
+            <div>
+                <h3 id="totalMesas">18</h3>
+                <p>Total de mesas</p>
+            </div>
+            <div>
+                <h3 id="mesasDisponibles">0</h3>
+                <p>Disponibles</p>
+            </div>
+            <div>
+                <h3 id="mesasOcupadas">0</h3>
+                <p>Ocupadas</p>
+            </div>
+            <div>
+                <h3 id="mesasReservadas">0</h3>
+                <p>Reservadas</p>
+            </div>
+        </section>
+
+        <section id="contenedorPisos">
+            Cargando mesas...
+        </section>
+    </main>
+
+    <script src="/js/mesas.js"></script>
+</body>
+</html>

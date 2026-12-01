@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Cocina | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/cocina.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>SILLAR & LEÑA</h1>
+            <p>Panel de Cocina</p>
+        </div>
+
+        <div class="usuario">
+            <span id="nombreCocinero"></span>
+            <button id="cerrarSesion">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenido">
+        <div class="titulo">
+            <div>
+                <h2>Pedidos de cocina</h2>
+                <p>Administra los pedidos que llegan al restaurante.</p>
+            </div>
+
+            <button id="actualizarPedidos">Actualizar pedidos</button>
+        </div>
+
+        <section class="resumen">
+            <div class="tarjeta">
+                <h3 id="totalPendientes">0</h3>
+                <p>Pendientes</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3 id="totalPreparacion">0</h3>
+                <p>En preparación</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Pedidos recibidos</h2>
+            <div id="contenedorPedidos" class="pedidos">
+                <p>Cargando pedidos...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/cocina.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+.formulario-menu,
+.lista-menus {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.formulario-menu h2,
+.lista-menus h2 {
+    margin-bottom: 20px;
+}
+
+#formMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formMenu input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.plato-formulario {
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.plato-formulario h3 {
+    color: #a96d32;
+}
+
+.plato-formulario label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.plato-formulario input {
+    width: 100%;
+}
+
+#formMenu button {
+    padding: 13px;
+    background: #a96d32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-item {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+}
+
+.menu-item h3 {
+    margin-bottom: 10px;
+}
+
+.menu-plato {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.menu-plato p {
+    color: #777;
+    font-size: 14px;
+}
+
+.menu-plato button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #a96d32;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .menu-plato {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

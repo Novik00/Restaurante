@@ -1,0 +1,96 @@
+.resumen-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.resumen-mesas div {
+    background: white;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.resumen-mesas h3 {
+    font-size: 28px;
+    color: #a96d32;
+    margin-bottom: 8px;
+}
+
+.resumen-mesas p {
+    color: #777;
+    font-size: 14px;
+}
+
+.piso {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.piso h2 {
+    margin-bottom: 20px;
+}
+
+.mesas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.mesa {
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.mesa h3 {
+    margin-bottom: 10px;
+}
+
+.mesa p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mesa.disponible {
+    background: #eaf6ed;
+    border-color: #a8d5b2;
+}
+
+.mesa.disponible p {
+    color: #24834b;
+}
+
+.mesa.ocupada {
+    background: #fbecec;
+    border-color: #e6b4b4;
+}
+
+.mesa.ocupada p {
+    color: #c0392b;
+}
+
+.mesa.reservada {
+    background: #fff5df;
+    border-color: #ead39d;
+}
+
+.mesa.reservada p {
+    color: #a96d32;
+}
+
+@media (max-width: 800px) {
+    .resumen-mesas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .mesas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú del día | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/menu-admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SILLAR <span>& LEÑA</span></h2>
+        <p class="rol">ADMINISTRADOR</p>
+
+        <nav>
+            <a href="/admin">Inicio</a>
+            <a href="/admin/platos">Carta permanente</a>
+            <a href="/admin/menu-del-dia" class="activo">Menú del día</a>
+        </nav>
+
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </aside>
+
+    <main class="contenido">
+        <header>
+            <h1>Menú del día</h1>
+            <p>Programa los cuatro platos especiales de cada fecha.</p>
+        </header>
+
+        <section class="formulario-menu">
+            <h2>Registrar menú diario</h2>
+
+            <form id="formMenu">
+                <label>Fecha del menú</label>
+                <input type="date" id="fecha" required>
+
+                <div id="platosFormulario"></div>
+
+                <button type="submit">Registrar menú</button>
+            </form>
+
+            <p id="mensaje"></p>
+        </section>
+
+        <section class="lista-menus">
+            <h2>Menús registrados</h2>
+            <div id="contenedorMenus">Cargando menús...</div>
+        </section>
+    </main>
+
+    <script src="/js/menu-admin.js"></script>
+</body>
+</html>
