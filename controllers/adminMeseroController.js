@@ -1,6 +1,9 @@
+
 const Mesero = require('../models/Mesero');
 const Mesa = require('../models/Mesa');
+const bcrypt = require('bcryptjs');
 
+// CAMBIAR ESTADO DEL MESERO
 const cambiarEstadoMesero = async (req, res) => {
     try {
         const { id } = req.params;
@@ -21,17 +24,10 @@ const cambiarEstadoMesero = async (req, res) => {
         }
 
         mesero.activo = activo;
-
         await mesero.save();
 
         res.json({
-            mensaje: 'Estado del mesero actualizado correctamente',
-            mesero: {
-                id: mesero._id,
-                nombre: mesero.nombre,
-                apellido: mesero.apellido,
-                activo: mesero.activo
-            }
+            mensaje: 'Estado del mesero actualizado correctamente'
         });
 
     } catch (error) {
@@ -42,6 +38,7 @@ const cambiarEstadoMesero = async (req, res) => {
     }
 };
 
+// ACTUALIZAR MESAS DEL MESERO
 const actualizarMesasMesero = async (req, res) => {
     try {
         const { id } = req.params;
@@ -94,7 +91,6 @@ const actualizarMesasMesero = async (req, res) => {
         mesero.mesasAsignadas = mesas.map(mesa => mesa._id);
 
         await mesero.save();
-
         await mesero.populate('mesasAsignadas');
 
         res.json({
@@ -110,7 +106,94 @@ const actualizarMesasMesero = async (req, res) => {
     }
 };
 
+// EDITAR DATOS DEL MESERO
+const editarMesero = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { nombre, apellido, usuario } = req.body;
+
+        if (!nombre?.trim() || !apellido?.trim() || !usuario?.trim()) {
+            return res.status(400).json({
+                mensaje: 'Nombre, apellido y usuario son obligatorios'
+            });
+        }
+
+        const mesero = await Mesero.findById(id);
+
+        if (!mesero) {
+            return res.status(404).json({
+                mensaje: 'Mesero no encontrado'
+            });
+        }
+
+        const usuarioExistente = await Mesero.findOne({
+            usuario: usuario.trim(),
+            _id: { $ne: id }
+        });
+
+        if (usuarioExistente) {
+            return res.status(400).json({
+                mensaje: 'Ese nombre de usuario ya está registrado'
+            });
+        }
+
+        mesero.nombre = nombre.trim();
+        mesero.apellido = apellido.trim();
+        mesero.usuario = usuario.trim();
+
+        await mesero.save();
+
+        res.json({
+            mensaje: 'Datos del mesero actualizados correctamente'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            mensaje: 'Error al editar el mesero',
+            error: error.message
+        });
+    }
+};
+
+// CAMBIAR CONTRASEÑA DEL MESERO
+const cambiarPasswordMesero = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { password } = req.body;
+
+        if (!password || password.length < 6) {
+            return res.status(400).json({
+                mensaje: 'La contraseña debe tener al menos 6 caracteres'
+            });
+        }
+
+        const mesero = await Mesero.findById(id);
+
+        if (!mesero) {
+            return res.status(404).json({
+                mensaje: 'Mesero no encontrado'
+            });
+        }
+
+        mesero.password = await bcrypt.hash(password, 10);
+
+        await mesero.save();
+
+        res.json({
+            mensaje: 'Contraseña del mesero actualizada correctamente'
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            mensaje: 'Error al cambiar la contraseña',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     cambiarEstadoMesero,
-    actualizarMesasMesero
+    actualizarMesasMesero,
+    editarMesero,
+    cambiarPasswordMesero
 };

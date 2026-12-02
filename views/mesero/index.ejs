@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Mesero | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/mesero.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>SILLAR <span>& LEÑA</span></h1>
+            <p>Panel de atención al cliente</p>
+        </div>
+
+        <div class="usuario">
+            <span id="nombreMesero"></span>
+            <button id="cerrarSesion">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenido">
+
+        <section class="bienvenida">
+            <h2>Gestión de pedidos</h2>
+            <p>Consulta los pedidos de tus mesas y entrega los que estén listos.</p>
+        </section>
+
+        <section class="resumen">
+            <div class="tarjeta">
+                <h3 id="totalPedidos">0</h3>
+                <p>Todos los pedidos</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3 id="pedidosListos">0</h3>
+                <p>Pedidos listos</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3 id="pedidosEntregados">0</h3>
+                <p>Pedidos entregados</p>
+            </div>
+        </section>
+
+        <section class="seccion-pedidos">
+            <div class="titulo-seccion">
+                <h2>Pedidos de mis mesas</h2>
+
+                <button id="actualizarPedidos">Actualizar</button>
+            </div>
+
+            <div class="filtros">
+                <button class="filtro activo" data-filtro="todos">Todos</button>
+                <button class="filtro" data-filtro="listos">Listos para entregar</button>
+            </div>
+
+            <div id="contenedorPedidos" class="pedidos">
+                <p>Cargando pedidos...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/mesero.js"></script>
+</body>
+</html>

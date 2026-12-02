@@ -1,3 +1,4 @@
+
 const token = sessionStorage.getItem('tokenAdmin');
 
 if (!token) {
@@ -44,7 +45,7 @@ async function cargarDatos() {
     } catch (error) {
         contenedorMesas.textContent = error.message;
         listaMeseros.innerHTML =
-            '<tr><td colspan="4">Error al cargar los meseros.</td></tr>';
+            '<tr><td colspan="5">Error al cargar los meseros.</td></tr>';
     }
 }
 
@@ -83,9 +84,7 @@ function mostrarMesas() {
         checkbox.addEventListener('change', actualizarContador);
 
         etiqueta.appendChild(checkbox);
-        etiqueta.append(
-            ` ${mesa.codigo}${ocupada ? ' (Asignada)' : ''}`
-        );
+        etiqueta.append(` ${mesa.codigo}${ocupada ? ' (Asignada)' : ''}`);
 
         contenedorMesas.appendChild(etiqueta);
     });
@@ -127,7 +126,7 @@ function mostrarMeseros() {
 
     if (meseros.length === 0) {
         listaMeseros.innerHTML =
-            '<tr><td colspan="4">No hay meseros registrados.</td></tr>';
+            '<tr><td colspan="5">No hay meseros registrados.</td></tr>';
         return;
     }
 
@@ -148,9 +147,135 @@ function mostrarMeseros() {
         const estado = document.createElement('td');
         estado.textContent = mesero.activo ? 'Activo' : 'Inactivo';
 
-        fila.append(nombre, usuario, mesasAsignadas, estado);
+        const acciones = document.createElement('td');
+
+        const btnEditar = document.createElement('button');
+        btnEditar.textContent = 'Editar';
+        btnEditar.onclick = () => editarMesero(mesero);
+
+        const btnPassword = document.createElement('button');
+        btnPassword.textContent = 'Cambiar contraseña';
+        btnPassword.onclick = () => cambiarPassword(mesero);
+
+        const btnEstado = document.createElement('button');
+        btnEstado.textContent = mesero.activo ? 'Dar de baja' : 'Activar';
+        btnEstado.onclick = () => cambiarEstado(mesero);
+
+        acciones.append(btnEditar, btnPassword, btnEstado);
+        fila.append(nombre, usuario, mesasAsignadas, estado, acciones);
+
         listaMeseros.appendChild(fila);
     });
+}
+
+async function editarMesero(mesero) {
+    const nombre = prompt('Nuevo nombre:', mesero.nombre);
+    if (nombre === null) return;
+
+    const apellido = prompt('Nuevo apellido:', mesero.apellido);
+    if (apellido === null) return;
+
+    const usuario = prompt('Nuevo usuario:', mesero.usuario);
+    if (usuario === null) return;
+
+    try {
+        const respuesta = await fetch(`/api/admin/meseros/${mesero._id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ nombre, apellido, usuario })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudo editar');
+        }
+
+        alert(resultado.mensaje);
+        await cargarDatos();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function cambiarPassword(mesero) {
+    const password = prompt(
+        `Nueva contraseña para ${mesero.nombre}:`
+    );
+
+    if (password === null) return;
+
+    if (password.length < 6) {
+        alert('La contraseña debe tener al menos 6 caracteres.');
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(
+            `/api/admin/meseros/${mesero._id}/password`,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ password })
+            }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudo cambiar la contraseña');
+        }
+
+        alert(resultado.mensaje);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function cambiarEstado(mesero) {
+    const nuevoEstado = !mesero.activo;
+
+    const confirmar = confirm(
+        nuevoEstado
+            ? `¿Deseas activar a ${mesero.nombre}?`
+            : `¿Deseas dar de baja a ${mesero.nombre}?`
+    );
+
+    if (!confirmar) return;
+
+    try {
+        const respuesta = await fetch(
+            `/api/admin/meseros/${mesero._id}/estado`,
+            {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ activo: nuevoEstado })
+            }
+        );
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudo cambiar el estado');
+        }
+
+        alert(resultado.mensaje);
+        await cargarDatos();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
 formulario.addEventListener('submit', async (e) => {

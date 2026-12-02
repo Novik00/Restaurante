@@ -1,7 +1,11 @@
 const Mesa = require('../models/Mesa');
+
 const crearMesas = async () => {
     try {
         const mesas = [];
+
+        const baseUrl = (process.env.BASE_URL || 'http://localhost:3000')
+            .replace(/\/$/, '');
 
         for (let piso = 1; piso <= 3; piso++) {
             for (let numero = 1; numero <= 6; numero++) {
@@ -13,7 +17,7 @@ const crearMesas = async () => {
                     piso,
                     numero,
                     estado: 'disponible',
-                    qr: `http://localhost:3000/menu/${codigo}`
+                    qr: `${baseUrl}/menu/${codigo}`
                 });
             }
         }
@@ -32,8 +36,20 @@ const crearMesas = async () => {
             await Mesa.insertMany(nuevasMesas);
         }
 
+        await Mesa.bulkWrite(
+            mesas.map(mesa => ({
+                updateOne: {
+                    filter: { codigo: mesa.codigo },
+                    update: {
+                        $set: { qr: mesa.qr }
+                    }
+                }
+            }))
+        );
+
         console.log(`Mesas registradas: ${mesas.length}`);
         console.log(`Mesas nuevas: ${nuevasMesas.length}`);
+        console.log('Enlaces QR actualizados correctamente');
 
     } catch (error) {
         console.error('Error al crear las mesas:', error.message);

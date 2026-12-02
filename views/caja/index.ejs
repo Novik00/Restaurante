@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Caja | Sillar & Leña</title>
+    <link rel="stylesheet" href="/css/caja.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>SILLAR <span>& LEÑA</span></h1>
+            <p>Panel de Caja</p>
+        </div>
+
+        <div class="usuario">
+            <span id="nombreCajero"></span>
+            <button id="cerrarSesion">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main class="contenido">
+
+        <section class="bienvenida">
+            <h2>Administración de pagos</h2>
+            <p>Consulta las cuentas, verifica los pagos y administra los cobros.</p>
+        </section>
+
+        <section class="resumen">
+            <div class="tarjeta">
+                <h3 id="totalCuentas">0</h3>
+                <p>Cuentas abiertas</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3 id="totalPendientes">0</h3>
+                <p>Pagos pendientes</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3 id="totalSaldo">S/ 0.00</h3>
+                <p>Saldo por cobrar</p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="titulo-seccion">
+                <h2>Cuentas abiertas</h2>
+                <button id="actualizarDatos">Actualizar información</button>
+            </div>
+
+            <div id="contenedorCuentas" class="cuentas">
+                <p>Cargando cuentas...</p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h2>Pagos pendientes de verificación</h2>
+
+            <div id="contenedorPendientes" class="pagos">
+                <p>Cargando pagos...</p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h2>Historial de pagos</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mesa</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Referencia</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaHistorial">
+                        <tr>
+                            <td colspan="6">Cargando historial...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/caja.js"></script>
+</body>
+</html>

@@ -85,6 +85,18 @@ app.get('/acceso/mesero', (req, res) => {
 app.get('/mesero', (req, res) => {
     res.render('mesero/index');
 });
+app.get('/acceso/caja', (req, res) => {
+    res.render('caja/login');
+});
+
+app.get('/caja', (req, res) => {
+    res.render('caja/index');
+});
+app.get('/menu/:codigoMesa', (req, res) => {
+    res.render('comensal/menu', {
+        codigoMesa: req.params.codigoMesa
+    });
+});
 
 
 const PORT = process.env.PORT || 3000;

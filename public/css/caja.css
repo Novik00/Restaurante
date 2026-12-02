@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f1ed;
+    color: #33251e;
+}
+
+.encabezado {
+    background: #39271f;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.encabezado h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.encabezado h1 span {
+    color: #d8b69c;
+}
+
+.encabezado p {
+    margin-top: 5px;
+    color: #d8b69c;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cerrarSesion {
+    background: #a94732;
+    color: white;
+}
+
+.contenido {
+    padding: 35px;
+}
+
+.bienvenida {
+    margin-bottom: 25px;
+}
+
+.bienvenida h2 {
+    margin-bottom: 8px;
+}
+
+.bienvenida p {
+    color: #777;
+}
+
+.resumen {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    width: 210px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.tarjeta h3 {
+    font-size: 27px;
+    color: #a94732;
+    margin-bottom: 8px;
+}
+
+.seccion {
+    margin-bottom: 40px;
+}
+
+.seccion h2 {
+    margin-bottom: 20px;
+}
+
+.titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#actualizarDatos {
+    background: #39271f;
+    color: white;
+}
+
+.cuentas,
+.pagos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.cuenta,
+.pago {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    border-left: 5px solid #c58a52;
+}
+
+.cuenta h3,
+.pago h3 {
+    margin-bottom: 15px;
+}
+
+.cuenta p,
+.pago p {
+    margin: 10px 0;
+}
+
+.saldo {
+    color: #a94732;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.formulario-efectivo {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.formulario-efectivo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.formulario-efectivo input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.boton-efectivo {
+    width: 100%;
+    background: #47734d;
+    color: white;
+}
+
+.boton-confirmar {
+    background: #47734d;
+    color: white;
+}
+
+.boton-rechazar {
+    background: #a94732;
+    color: white;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.acciones button {
+    flex: 1;
+}
+
+.estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #f3e4ce;
+    color: #80521e;
+}
+
+.estado.confirmado {
+    background: #dcefdc;
+    color: #28713a;
+}
+
+.estado.rechazado {
+    background: #f5dddd;
+    color: #a12e2e;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #39271f;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .encabezado,
+    .titulo-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .usuario {
+        flex-wrap: wrap;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+}

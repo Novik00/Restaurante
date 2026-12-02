@@ -26,15 +26,18 @@ router.post('/', async (req, res) => {
             });
         }
 
-        const cuenta = await Cuenta.findOne({
+        let cuenta = await Cuenta.findOne({
             mesa: mesa._id,
             estado: 'abierta'
         });
 
         if (!cuenta) {
-            return res.status(404).json({
-                mensaje: 'La mesa no tiene una cuenta abierta'
+            cuenta = new Cuenta({
+                mesa: mesa._id
             });
+            await cuenta.save();
+            mesa.estado = 'ocupada';
+            await mesa.save();
         }
 
         const fechaHoy = new Intl.DateTimeFormat('en-CA', {
@@ -204,6 +207,7 @@ router.get('/cocina', verificarCocinero, async (req, res) => {
     }
 });
 
+
 router.get('/mesa/:codigoMesa', async (req, res) => {
     try {
         const mesa = await Mesa.findOne({
@@ -216,24 +220,42 @@ router.get('/mesa/:codigoMesa', async (req, res) => {
             });
         }
 
+        // Buscar la cuenta abierta de la visita actual
+        const cuenta = await Cuenta.findOne({
+            mesa: mesa._id,
+            estado: 'abierta'
+        });
+
+        // Si no existe una cuenta abierta, no hay pedidos actuales
+        if (!cuenta) {
+            return res.json({
+                mensaje: 'No hay pedidos en esta visita',
+                total: 0,
+                pedidos: []
+            });
+        }
+
+        // Obtener solamente los pedidos de esa cuenta
         const pedidos = await Pedido.find({
-            mesa: mesa._id
+            mesa: mesa._id,
+            cuenta: cuenta._id
         }).sort({ createdAt: 1 });
 
         res.json({
-            mensaje: 'Pedidos de la mesa obtenidos correctamente',
+            mensaje: 'Pedidos de la visita actual obtenidos correctamente',
             total: pedidos.length,
             pedidos
         });
 
     } catch (error) {
+        console.error('ERROR AL OBTENER PEDIDOS DE LA MESA:', error);
+
         res.status(500).json({
             mensaje: 'Error al obtener los pedidos de la mesa',
             error: error.message
         });
     }
 });
-
 
 router.put('/:id/estado', verificarCocinero, async (req, res) => {
     try {
@@ -250,7 +272,7 @@ router.put('/:id/estado', verificarCocinero, async (req, res) => {
         const transicionesPermitidas = {
             'Pendiente': ['En preparación'],
             'En preparación': ['Listo']
-        };  
+        };
 
         const estadosSiguientes = transicionesPermitidas[pedido.estado];
 
@@ -270,8 +292,10 @@ router.put('/:id/estado', verificarCocinero, async (req, res) => {
         });
 
     } catch (error) {
+        console.error('ERROR AL REGISTRAR PEDIDO:', error);
+
         res.status(500).json({
-            mensaje: 'Error al actualizar el estado',
+            mensaje: 'Error al registrar el pedido',
             error: error.message
         });
     }

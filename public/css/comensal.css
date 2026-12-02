@@ -1,0 +1,202 @@
+
+/* DISEÑO EXCLUSIVO DEL COMENSAL */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f1e9;
+    color: #292521;
+}
+
+.encabezado {
+    background-color: #292521;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.encabezado h1 span {
+    color: #d5a253;
+}
+
+.encabezado p {
+    margin-top: 8px;
+    color: #ddd;
+}
+
+.contenido {
+    width: 90%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.bienvenida {
+    background: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.bienvenida h2 {
+    margin-bottom: 10px;
+}
+
+.bienvenida h3 {
+    margin-top: 15px;
+    color: #9b642d;
+}
+
+.seccion {
+    margin-bottom: 30px;
+}
+
+.seccion h2 {
+    border-bottom: 2px solid #b77b38;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.plato-comensal {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px #00000012;
+}
+
+.plato-comensal h3 {
+    margin-bottom: 8px;
+}
+
+.plato-comensal p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.plato-comensal strong {
+    color: #9b642d;
+    font-size: 18px;
+}
+
+.btn-agregar {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 15px;
+    background: #292521;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* CARRITO */
+
+.carrito {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cantidad-carrito {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cantidad-carrito button,
+.eliminar-plato {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cantidad-carrito button {
+    background: #292521;
+    color: white;
+}
+
+.eliminar-plato {
+    background: #a83232;
+    color: white;
+}
+
+.total-carrito {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.total-carrito h3 {
+    margin-bottom: 15px;
+}
+
+#btnConfirmarPedido {
+    background: #9b642d;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#btnConfirmarPedido:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .contenido {
+        width: 94%;
+    }
+
+    .item-carrito {
+        flex-wrap: wrap;
+    }
+}
+
+/* SEGUIMIENTO DE PEDIDOS */
+
+.seguimiento {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.pedido-comensal {
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.pedido-comensal h3 {
+    margin-bottom: 10px;
+}
+
+.estado-pedido {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f1e2c8;
+    color: #80521e;
+    font-weight: bold;
+}
